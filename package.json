@@ -37,7 +37,7 @@
   "devDependencies": {
     "@types/node": "^26.6.6",
     "copyfiles": "^2.4.1",
-    "glob": "14.0.4",
+    "glob": "14.0.6",
     "oxlint": "1.93.0",
     "pg-proto-parser": "^1.32.6",
     "rimraf": "^6.1.4",
@@ -48,7 +48,8 @@
     "overrides": {
       "@types/node": "^26.6.6",
       "deepmerge": "4.1.2",
-      "strfy-js>minimatch": "11.0.5"
+      "glob@14>minimatch": "11.0.8",
+      "strfy-js>minimatch": "11.0.8"
     },
     "patchedDependencies": {
       "deepmerge@4.1.2": "patches/deepmerge@4.1.2.patch"
