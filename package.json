@@ -47,11 +47,13 @@
   "pnpm": {
     "overrides": {
       "@types/node": "^26.6.6",
+      "copyfiles>glob": "14.0.6",
       "deepmerge": "4.1.2",
-      "glob@14>minimatch": "11.0.8",
-      "strfy-js>minimatch": "11.0.8"
+      "glob@14>minimatch": "11.0.10",
+      "strfy-js>minimatch": "11.0.10"
     },
     "patchedDependencies": {
+      "copyfiles@2.4.1": "patches/copyfiles@2.4.1.patch",
       "deepmerge@4.1.2": "patches/deepmerge@4.1.2.patch"
     }
   }
