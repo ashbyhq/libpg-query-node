@@ -1,0 +1,23 @@
+diff --git a/index.js b/index.js
+--- a/index.js
++++ b/index.js
+@@ -93,17 +93,14 @@ function copyFiles(args, config, callback) {
+   outDir = outDir.startsWith('~') ? untildify(outDir) : outDir;
+   toStream(input.map(function(srcP) {return srcP.startsWith('~') ? untildify(srcP) : srcP;}))
+   .pipe(through(function (pathName, _, next) {
+     var self = this;
+-    glob(pathName, globOpts, function (err, paths) {
+-      if (err) {
+-        return next(err);
+-      }
++    glob.glob(pathName, globOpts).then(function (paths) {
+       paths.forEach(function (unglobbedPath) {
+         debug(`unglobed path: ${unglobbedPath}`);
+         self.push(unglobbedPath);
+       });
+       next();
+-    });
++    }, next);
+   }))
+   .on('error', callback)
+   .pipe(through(function (pathName, _, next) {
