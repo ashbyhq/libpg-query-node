@@ -90,16 +90,23 @@ supportedArchitectures:
 
 ## Usage
 
-Drop-in replacement for `@libpg-query/parser`:
+Drop-in replacement for `@libpg-query/parser`. This example can be run as a
+CommonJS file (`example.cjs`):
 
 ```js
-const { parse, parseSync, deparse, deparseSync, fingerprint, normalize, scan } = require('@ashbyhq/libpg-query-native');
+const { parse, parseSync } = require('@ashbyhq/libpg-query-native');
+const sql = 'SELECT id, name FROM users WHERE active = true';
 
 // Sync (no init needed — native loads instantly)
-const result = parseSync('SELECT id, name FROM users WHERE active = true');
+const result = parseSync(sql);
 
 // Async (same result, just wrapped in a promise)
-const result2 = await parse('SELECT id, name FROM users WHERE active = true');
+parse(sql).then((result) => {
+  console.log(result.stmts.length);
+}).catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});
 ```
 
 ### API

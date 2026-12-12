@@ -2,6 +2,7 @@ const { describe, it } = require("node:test");
 const assert = require("node:assert/strict");
 const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
+const { Script } = require("node:vm");
 
 // Every ```js block in the README is executed here, and the `// output` comments
 // following a call are asserted against what the call actually returns.
@@ -59,6 +60,10 @@ describe("README examples", () => {
   blocks.forEach((block, index) => {
     const firstLine = block.trim().split("\n")[0].slice(0, 60);
 
+    it(`block ${index} should parse as CommonJS: ${firstLine}`, () => {
+      assert.doesNotThrow(() => new Script(block, { filename: `README-example-${index}.cjs` }));
+    });
+
     it(`block ${index} should be self-contained: ${firstLine}`, () => {
       // A block that calls the API but never imports it cannot be copied out.
       if (/\b(parse|deparse|extractComments)\w*\s*\(/.test(block)) {
@@ -79,7 +84,6 @@ describe("README examples", () => {
         }
       };
 
-      // Async wrapper: block 0 uses top-level await.
       const run = new Function(
         "__check",
         "require",
