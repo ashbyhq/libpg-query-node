@@ -30,8 +30,8 @@ importers:
         specifier: ^2.4.1
         version: 2.4.1(patch_hash=qbocnlccgdxbdawpahjyhdi4fm)
       glob:
-        specifier: 14.0.6
-        version: 14.0.6
+        specifier: 15.0.14
+        version: 15.0.14
       oxlint:
         specifier: 1.93.0
         version: 1.93.0
@@ -296,6 +296,10 @@ packages:
 
   /@isaacs/nonrecursive-glob-match@1.1.0:
     resolution: {integrity: sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==}
+    dev: true
+
+  /@isaacs/nonrecursive-glob-match@1.1.14:
+    resolution: {integrity: sha512-eqjzNmPw1AyLqUOgS+CPLPCYk05vmZ1yXZeUg+Mv0Fg2YTCtPWVT87/Mf9Ybmhdvp4MSpUQofsme45w6pj+p9Q==}
     dev: true
 
   /@jridgewell/gen-mapping@0.3.13:
@@ -684,6 +688,13 @@ packages:
       balanced-match: 4.0.4
     dev: true
 
+  /brace-expansion@5.1.6:
+    resolution: {integrity: sha512-5lEFQ+l0ycwynRkc7f9Cny32Pe2tmBvE2G7qtlXR+bFo270j9N0v5pUDuJQDzbzFPwVjEEijs70FMeAnv4bsSw==}
+    engines: {node: 20 || >=22}
+    dependencies:
+      balanced-match: 4.0.4
+    dev: true
+
   /case@1.6.3:
     resolution: {integrity: sha512-mzDSXIPaFwVDvZAHqZ9VlbyF4yyXRuX6IvB06WvPYkqJVO24kX1PPhv9bfpKNFZyxYFmmgo03HUiD8iklmJYRQ==}
     engines: {node: '>= 0.8.0'}
@@ -794,7 +805,15 @@ packages:
     dependencies:
       minimatch: 11.0.10
       minipass: 7.1.3
-      path-scurry: 3.0.0
+      path-scurry: 3.0.3
+    dev: true
+
+  /glob@15.0.14:
+    resolution: {integrity: sha512-JkjkvDiWnQ5FkEJrS8ttopgKak3MZMshiBVQBEEiisSdiw1bcE8rGmAz/WkfLXNU9XljJwpWyqvZQIlyg5YTgw==}
+    engines: {node: 20 || >=22}
+    dependencies:
+      minimatch: 11.0.31
+      path-scurry: 4.1.8
     dev: true
 
   /inherits@2.0.4:
@@ -847,6 +866,14 @@ packages:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
       brace-expansion: 5.0.12
+    dev: true
+
+  /minimatch@11.0.31:
+    resolution: {integrity: sha512-0VVQGntbs5RFfnaw6ANgBB/l2Vxwxah4TK+yhXnTkpSpnQiBksd+msHqiZj3qhn3iTwZpFWTXZPfnOQCMTtcfA==}
+    engines: {node: 20 || >=22}
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.14
+      brace-expansion: 5.1.6
     dev: true
 
   /minimatch@3.1.5:
@@ -924,12 +951,17 @@ packages:
     engines: {node: '>=8'}
     dev: true
 
-  /path-scurry@3.0.0:
-    resolution: {integrity: sha512-1pTbQqH1wIwMi/eleQ5leFTTCkzFsPcgXNjwOA8YGGW/W4/kHT3dssE7Z6NH+zuqNLOzOB0uaD61yl7cAcVhgg==}
+  /path-scurry@3.0.3:
+    resolution: {integrity: sha512-Ie3c3F+7WJOUCr0r8V8uEunY5Sj4PGFDoBZvFw7JmHJs/+H5GZK+GsIM8tHMcZy7c27Zj+U1NOcVzqlC7tBJpg==}
     engines: {node: 18 || 20 || >=22}
     dependencies:
       lru-cache: 11.1.0
       minipass: 7.1.3
+    dev: true
+
+  /path-scurry@4.1.8:
+    resolution: {integrity: sha512-Mv6fY5Eyc8PaF4BzBYbAWaTzpcF8nEzFF9O6hRVuiPI7TdJg5HYVtqgkilP8HbGAHpfHzI5jtlaB8GDKFMAr3Q==}
+    engines: {node: 20 || >=22}
     dev: true
 
   /pg-proto-parser@1.32.6:
